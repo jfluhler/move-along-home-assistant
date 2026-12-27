@@ -1,0 +1,15 @@
+silence:
+  target:
+    entity:
+      integration: move_along
+      domain: switch
+  fields:
+    minutes:
+      required: true
+      default: 60
+      selector:
+        number:
+          min: 0
+          max: 1440
+          unit_of_measurement: min
+          mode: box

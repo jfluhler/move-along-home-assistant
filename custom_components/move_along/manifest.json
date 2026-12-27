@@ -1,0 +1,16 @@
+{
+  "domain": "move_along",
+  "name": "Move Along",
+  "after_dependencies": ["hassio"],
+  "codeowners": ["@jfluhler"],
+  "config_flow": true,
+  "dependencies": ["mqtt", "network"],
+  "documentation": "https://getmovealong.com/integrations#control",
+  "integration_type": "hub",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/jfluhler/move-along-home-assistant/issues",
+  "mqtt": ["movealong/hub/+/control"],
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "0.1.0"
+}

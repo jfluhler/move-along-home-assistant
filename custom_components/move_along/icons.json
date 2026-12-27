@@ -1,0 +1,12 @@
+{
+  "entity": {
+    "sensor": { "delivery": { "default": "mdi:tray-arrow-down" }, "managed_by": { "default": "mdi:account-cog" } },
+    "select": { "motion_detection": { "default": "mdi:motion-sensor" } },
+    "switch": {
+      "sound_light": { "default": "mdi:bullhorn", "state": { "off": "mdi:bullhorn-outline" } },
+      "silence": { "default": "mdi:volume-off" },
+      "test": { "default": "mdi:test-tube" }
+    }
+  },
+  "services": { "silence": { "service": "mdi:volume-off" } }
+}

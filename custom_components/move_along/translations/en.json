@@ -1,0 +1,111 @@
+{
+  "config": {
+    "flow_title": "Move Along",
+    "step": {
+      "confirm": {
+        "title": "Move Along Hub found",
+        "description": "Do you want to change the settings of your Move Along Boxes in Home Assistant? This works without internet. The Move Along website and app then only show the settings, until you switch back there.\n\n[How it works]({url})"
+      },
+      "broker_choice": {
+        "title": "Get your MQTT broker ready",
+        "description": "Your hub needs an encrypted connection to the MQTT broker.",
+        "menu_options": {
+          "app": "Set up the Mosquitto app for me (recommended)",
+          "broker": "I already have a login and an encrypted address"
+        }
+      },
+      "app": {
+        "title": "Set up Mosquitto",
+        "description": "This will:\n\n- turn on encryption in the Mosquitto app, with a new certificate, unless it has one already\n- add a login named `movealong-hub`\n- restart Mosquitto, so MQTT devices are offline for a few seconds\n\nYour other Mosquitto settings and logins stay as they are.",
+        "data": { "host": "Address of this Home Assistant" },
+        "data_description": {
+          "host": "As your hub sees it on your network. It must not change later, so give Home Assistant a fixed address in your router."
+        }
+      },
+      "broker": {
+        "title": "Your MQTT broker",
+        "description": "Enter how the hub should connect. It must be the same broker that Home Assistant uses. [How to set one up]({url})",
+        "data": { "address": "Address", "user": "User name", "password": "Password", "certificate": "Certificate of your authority" },
+        "data_description": {
+          "address": "As the hub sees it on your network, such as mqtts://192.168.1.20 or mqtts://192.168.1.20:8883.",
+          "user": "Best a login only for the hub.",
+          "certificate": "Often called ca.crt. Leave this empty if the broker's certificate comes from a well-known authority, such as Let's Encrypt. Never a private key."
+        }
+      },
+      "code": {
+        "title": "Give your hub this code",
+        "description": "Copy the whole code, and enter it in one of these places:\n\n- **Move Along website**: open the hub's page, and under **Who changes the box settings** choose **Let Home Assistant do it**.\n- **The hub's own setup page**: hold the button on the hub for a second, join its network, and open **Who changes the box settings**. The code then stays on your network.\n\nThen press **Submit** here. Checking takes up to half a minute.\n\nThe code holds a password and a secret key. Don't send it to anyone.",
+        "data": { "code": "Code", "later": "Finish without checking the hub" }
+      }
+    },
+    "progress": { "app_work": "Setting up Mosquitto. This can take a minute." },
+    "error": {
+      "wrong_address": "The address must look like mqtts://192.168.1.20:8883.",
+      "not_encrypted": "The address must start with mqtts://. Home Assistant can only change settings over an encrypted connection.",
+      "local_address": "Use the address of the computer the broker runs on. This one would mean the hub itself.",
+      "cannot_connect": "Nothing answered at this address. Check the address and the port.",
+      "tls_failed": "The broker answered, but not with encryption that works.",
+      "wrong_certificate": "The broker's certificate isn't signed by this authority, or it has expired.",
+      "wrong_name": "The broker's certificate is made for another address.",
+      "wrong_login": "The broker refused the user name or the password.",
+      "private_key": "That holds a private key. Enter only the certificate, and keep the key secret.",
+      "no_certificate": "A certificate starts with -----BEGIN CERTIFICATE-----.",
+      "long_certificate": "The certificate is too long for a hub. Enter only the one of the authority.",
+      "client_certificate": "Mosquitto asks everyone for a certificate of their own, which a hub doesn't have. Turn off require_certificate in the Mosquitto app.",
+      "unknown_certificate": "Mosquitto already has a certificate, but not one for this address, or its authority's certificate isn't in the ssl folder. Enter the address it is made for, or go back and choose the other way.",
+      "other_settings": "Mosquitto has more settings in its own folder that are turned off at the moment. Go back and choose the other way, so nothing changes that you didn't expect.",
+      "app_undone": "Mosquitto didn't work with the new settings at this address, so they were undone. Check the address. The log of the Mosquitto app may say more.",
+      "app_failed": "Home Assistant couldn't change the Mosquitto app. Its log says more.",
+      "no_files": "Home Assistant couldn't write to the share folder.",
+      "no_hub": "No hub with firmware 0.10.0 or newer has connected to this broker yet. If you just entered the code, wait a minute and try again.",
+      "still_cloud": "The hub hasn't switched yet. If you just entered the code, wait a minute and try again.",
+      "old_code": "The hub has another code. Enter the one shown here.",
+      "no_answer": "The hub didn't answer. Try again."
+    },
+    "abort": {
+      "no_mqtt": "Set up the MQTT integration in Home Assistant first. It can install the Mosquitto app for you. Then start again. [Step by step]({url})",
+      "invalid_discovery_info": "That message didn't come from a hub.",
+      "already_configured": "Move Along is already set up.",
+      "already_in_progress": "Move Along is being set up already.",
+      "reconfigure_successful": "The new code is in use."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "delivery": { "name": "Settings on the box", "state": { "applied": "Up to date", "waiting": "Waiting for the box" } },
+      "managed_by": {
+        "name": "Settings managed by",
+        "state": { "cloud": "Move Along website and app", "home_assistant": "Home Assistant", "needs_code": "Nobody yet, needs the code" }
+      }
+    },
+    "select": {
+      "motion_detection": { "name": "Motion detection", "state": { "on": "Always on", "off": "Off", "schedule": "On its schedule" } }
+    },
+    "switch": {
+      "sound_light": { "name": "Sound and light" },
+      "silence": { "name": "Silence for an hour" },
+      "test": { "name": "Test mode" }
+    },
+    "number": {
+      "alarm_seconds": { "name": "Alarm length" },
+      "motion_seconds": { "name": "Motion needed for an alarm" },
+      "motion_window_s": { "name": "Time to count motion in" },
+      "check_in_minutes": { "name": "Check-in interval" }
+    }
+  },
+  "exceptions": {
+    "no_mqtt": { "message": "The MQTT integration isn't ready." },
+    "not_local": { "message": "Home Assistant doesn't manage this box at the moment. Switch it over on the hub's page." },
+    "no_key": { "message": "The hub of this box doesn't have the code of this Home Assistant yet. Reconfigure Move Along to get a new one." },
+    "wrong_key": { "message": "The hub has the code of another setup. Reconfigure Move Along, and enter the new code." },
+    "no_answer": { "message": "The hub didn't answer, so the change may not have arrived." },
+    "refused": { "message": "The hub refused the change: {text}" }
+  },
+  "services": {
+    "silence": {
+      "name": "Silence",
+      "description": "Silences a box for a chosen time. Motion is still recorded.",
+      "fields": { "minutes": { "name": "Minutes", "description": "How long, up to 24 hours. 0 ends the silence." } }
+    }
+  }
+}
