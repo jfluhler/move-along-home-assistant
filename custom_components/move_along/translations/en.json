@@ -57,7 +57,7 @@
       "app_undone": "Mosquitto didn't work with the new settings at this address, so they were undone. Check the address. The log of the Mosquitto app may say more.",
       "app_failed": "Home Assistant couldn't change the Mosquitto app. Its log says more.",
       "no_files": "Home Assistant couldn't write to the share folder.",
-      "no_hub": "No hub with firmware 0.10.0 or newer has connected to this broker yet. If you just entered the code, wait a minute and try again.",
+      "no_hub": "No hub with firmware 0.10.1 or newer has connected to this broker yet. If you just entered the code, wait a minute and try again.",
       "still_cloud": "The hub hasn't switched yet. If you just entered the code, wait a minute and try again.",
       "old_code": "The hub has another code. Enter the one shown here.",
       "no_answer": "The hub didn't answer. Try again."

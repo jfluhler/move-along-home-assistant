@@ -8,7 +8,7 @@ It is optional. Your hub shows motion, alarms, battery and more in Home Assistan
 
 ## What you need
 
-- A Move Along Hub with firmware 0.10.0 or newer
+- A Move Along Hub with firmware 0.10.1 or newer
 - Home Assistant 2026.2 or newer with the [MQTT integration](https://www.home-assistant.io/integrations/mqtt/)
 - An MQTT broker with encryption. If you use the Mosquitto app (add-on) of Home Assistant, this integration sets that up for you
 
