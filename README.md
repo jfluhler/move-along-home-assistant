@@ -14,7 +14,9 @@ It is optional. Your hub shows motion, alarms, battery and more in Home Assistan
 
 ## Install
 
-1. In [HACS](https://hacs.xyz), open the menu, choose **Custom repositories**, and add
+[![Open in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=jfluhler&repository=move-along-home-assistant&category=integration)
+
+1. Use the button above, or in [HACS](https://hacs.xyz) open the menu, choose **Custom repositories**, and add
    `https://github.com/jfluhler/move-along-home-assistant` as an **Integration**.
 2. Find **Move Along** in HACS, download it, and restart Home Assistant.
 3. Under **Settings > Devices & services**, choose **Add integration** and then **Move Along**.
